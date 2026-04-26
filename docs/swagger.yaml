@@ -1,0 +1,75 @@
+basePath: /
+definitions:
+  main.Item:
+    properties:
+      name:
+        example: Aqua 600ml
+        type: string
+      price:
+        example: 4000
+        type: number
+      qty:
+        example: 2
+        type: integer
+    type: object
+  main.Receipt:
+    properties:
+      date:
+        example: "2026-04-26"
+        type: string
+      items:
+        items:
+          $ref: '#/definitions/main.Item'
+        type: array
+      store_name:
+        example: Alfamart
+        type: string
+      subtotal:
+        example: 8000
+        type: number
+      tax:
+        example: 0
+        type: number
+      total:
+        example: 8000
+        type: number
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: OCR Receipt Scanner using Gemini + Golang
+  title: OCR Receipt API
+  version: "1.0"
+paths:
+  /ocr-receipt:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Upload image receipt and extract shopping data
+      parameters:
+      - description: Receipt image
+        in: formData
+        name: file
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/main.Receipt'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: OCR receipt image
+      tags:
+      - OCR
+swagger: "2.0"

@@ -1,0 +1,109 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "OCR Receipt Scanner using Gemini + Golang",
+        "title": "OCR Receipt API",
+        "contact": {},
+        "version": "1.0"
+    },
+    "host": "localhost:8080",
+    "basePath": "/",
+    "paths": {
+        "/ocr-receipt": {
+            "post": {
+                "description": "Upload image receipt and extract shopping data",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "OCR"
+                ],
+                "summary": "OCR receipt image",
+                "parameters": [
+                    {
+                        "type": "file",
+                        "description": "Receipt image",
+                        "name": "file",
+                        "in": "formData",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/main.Receipt"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "main.Item": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "example": "Aqua 600ml"
+                },
+                "price": {
+                    "type": "number",
+                    "example": 4000
+                },
+                "qty": {
+                    "type": "integer",
+                    "example": 2
+                }
+            }
+        },
+        "main.Receipt": {
+            "type": "object",
+            "properties": {
+                "date": {
+                    "type": "string",
+                    "example": "2026-04-26"
+                },
+                "items": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/main.Item"
+                    }
+                },
+                "store_name": {
+                    "type": "string",
+                    "example": "Alfamart"
+                },
+                "subtotal": {
+                    "type": "number",
+                    "example": 8000
+                },
+                "tax": {
+                    "type": "number",
+                    "example": 0
+                },
+                "total": {
+                    "type": "number",
+                    "example": 8000
+                }
+            }
+        }
+    }
+}
